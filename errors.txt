@@ -1,0 +1,10 @@
+﻿I'm sorry, but errors were detected in your script. Please correct the
+errors listed below, and try again.
+
+
+File "game/ch1_scenes_1_7.rpy", line 4: expected end of line
+    stop music  1.0
+                ^
+
+Ren'Py Version: Ren'Py 8.5.0.25111603
+Fri Dec 12 11:45:45 2025

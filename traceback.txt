@@ -1,0 +1,23 @@
+﻿I'm sorry, but an uncaught exception occurred.
+
+While running game code:
+  File "game/ch1_scenes_1_7.rpy", line 93, in script
+    jump ch1_scene_6
+renpy.script.LabelNotFound: could not find label 'ch1_scene_6'. Did you mean: 'ch1_scene_1'?
+
+-- Full Traceback ------------------------------------------------------------
+
+Traceback (most recent call last):
+  File "game/ch1_scenes_1_7.rpy", line 93, in script
+    jump ch1_scene_6
+  File "renpy/ast.py", line 1928, in execute
+    rv = renpy.game.script.lookup(target)
+         ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "renpy/script.py", line 1201, in lookup
+    raise LabelNotFound(original)
+renpy.script.LabelNotFound: could not find label 'ch1_scene_6'. Did you mean: 'ch1_scene_1'?
+
+Linux-6.8.0-64-generic-x86_64-with-glibc2.39 x86_64
+Ren'Py 8.5.0.25111603
+edventure 1.0
+Fri Dec 12 10:35:51 2025
