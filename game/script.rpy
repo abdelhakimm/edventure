@@ -11,13 +11,6 @@
 
     pause 0.5
 
-    # Chapter Title
-    show text "{size=50}Chapitre 1 : L'Initialisation{/size}" with Dissolve(2.0)
-    pause 2.0
-    hide text with Dissolve(1.5)
-
-    pause 0.5
-
     # Ask for player name
     python:
         name_input = renpy.input("Comment t'appelles-tu ?", length=32)
@@ -27,5 +20,15 @@
             player_name = name_input
         else:
             player_name = "Alex" # Nom par défaut
+
+    # Ask for player gender
+    menu:
+        "Tu es..."
+        
+        "Un homme":
+            $ player_gender = "m"
+        
+        "Une femme":
+            $ player_gender = "f"
 
     jump ch1_scene_1

@@ -67,21 +67,41 @@ image bg room_day = Transform("assets/Chapitre 01/3_Chambre/BACKGROUND/vs_room_v
 
 # ---------- BEDROOM INTERACTIVE OBJECTS ----------
 
-# Radio/Hi-Fi - veille (image statique)
-image radio_veille = Transform("assets/Chapitre 01/3_Chambre/ANIMATION/Chaîne Hifi_chambre/veille/vs_room_night_v11.png", zoom=0.52)
+# Radio/Hi-Fi - veille (animation alternante)
+image radio_veille:
+    Transform("assets/Chapitre 01/3_Chambre/ANIMATION/Chaîne Hifi_chambre/veille/vs_room_night_v11.png", zoom=0.52)
+    pause 0.8
+    Transform("assets/Chapitre 01/3_Chambre/ANIMATION/Chaîne Hifi_chambre/veille/vs_room_night_v12.png", zoom=0.52)
+    pause 0.8
+    repeat
 
-# Radio veille avec effet hover brightness
+# Radio veille avec effet hover brightness (animation alternante)
 image radio_veille_hover:
     Transform("assets/Chapitre 01/3_Chambre/ANIMATION/Chaîne Hifi_chambre/veille/vs_room_night_v11.png", zoom=0.52)
     matrixcolor BrightnessMatrix(0.25)
+    pause 0.8
+    Transform("assets/Chapitre 01/3_Chambre/ANIMATION/Chaîne Hifi_chambre/veille/vs_room_night_v12.png", zoom=0.52)
+    matrixcolor BrightnessMatrix(0.25)
+    pause 0.8
+    repeat
 
-# PC chambre - veille
-image pc_chambre_veille = Transform("assets/Chapitre 01/3_Chambre/ANIMATION/PC_chambre/Veille/pc_veille_010.png", zoom=0.52)
+# PC chambre - veille (animation alternante)
+image pc_chambre_veille:
+    Transform("assets/Chapitre 01/3_Chambre/ANIMATION/PC_chambre/Veille/pc_veille_010.png", zoom=0.52)
+    pause 0.6
+    Transform("assets/Chapitre 01/3_Chambre/ANIMATION/PC_chambre/Veille/pc_veille_011.png", zoom=0.52)
+    pause 0.6
+    repeat
 
-# PC chambre veille avec effet hover brightness  
+# PC chambre veille avec effet hover brightness (animation alternante)
 image pc_chambre_veille_hover:
     Transform("assets/Chapitre 01/3_Chambre/ANIMATION/PC_chambre/Veille/pc_veille_010.png", zoom=0.52)
     matrixcolor BrightnessMatrix(0.25)
+    pause 0.6
+    Transform("assets/Chapitre 01/3_Chambre/ANIMATION/PC_chambre/Veille/pc_veille_011.png", zoom=0.52)
+    matrixcolor BrightnessMatrix(0.25)
+    pause 0.6
+    repeat
 
 # Positions pour les objets de la chambre (synchronisées avec ch1_screens.rpy)
 transform radio_position:

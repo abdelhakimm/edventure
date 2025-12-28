@@ -76,30 +76,36 @@ label ch1_scene_2:
     $ ch1_pc_done = False
 
     # Boucle d'interaction : téléphone et PC
+    # On garde le prof visible en permanence avec onlayer pour éviter qu'il disparaisse
+    
     label .interaction_loop:
         # Si les deux sont faits, continuer automatiquement
         if ch1_phone_done and ch1_pc_done:
             jump .after_interactions
-            
+        
+        # Réafficher le prof AVANT le screen pour s'assurer qu'il est toujours là
+        show prof neutral_idle at prof_desk
+        
         call screen ch1_classroom_clicks
+        
+        # Garder le prof visible pendant les animations
+        show prof neutral_idle at prof_desk
         
         if _return == "phone":
             # Animation Instagram sur le téléphone
             $ ch1_phone_done = True
-            # Le joueur a dit que ça ne dérangeait pas que le reste disparaisse pour le téléphone
             show phone_instagram_anim at phone_position
             pause 6.0
             n "(Pfff, rien de très intéressant...)"
             hide phone_instagram_anim
-           
+            
             jump .interaction_loop
             
         elif _return == "pc":
             # Animation Amazon sur le PC
             $ ch1_pc_done = True
             
-            # On affiche manuellement le téléphone pour qu'il reste visible
-            # (Le screen masquerait l'animation du PC, donc on n'utilise pas show screen ici)
+            # Afficher le téléphone selon son état
             if ch1_phone_done:
                 show phone_on at phone_position
             else:
@@ -110,21 +116,22 @@ label ch1_scene_2:
             n "(Si c'est pour faire ça, autant rester chez soi…)"
             hide pc_amazon_anim
             
-            # On cache le téléphone temporaire avant de revenir au screen
+            # Cacher le téléphone temporaire
             if ch1_phone_done:
                 hide phone_on
             else:
                 hide phone_blink
-                
-           
+            
             jump .interaction_loop
     
     label .after_interactions:
     # Arrêter le préchargement
     $ renpy.stop_predict("assets/Chapitre 01/1_Classe/Animation/classe_Portable/portable-face/classe_portable-face_*.png")
     $ renpy.stop_predict("assets/Chapitre 01/1_Classe/Animation/classe_PC/pc_amazon_loop/PC_amazon_loop_*.png")
-    scene bg classroom with dissolve
-    show prof neutral_idle at prof_desk
+    
+    # Utiliser 'show' au lieu de 'scene' pour ne pas effacer le prof
+    # Le prof reste visible pendant la transition du background
+    show bg classroom onlayer master with dissolve
     
     # Une fois ces deux actions réalisées, le joueur peut passer à la suite
     jump ch1_scene_3
@@ -318,7 +325,7 @@ label ch1_scene_7:
     # Image pop-up flash qui montre le métro (ou uniquement les roues?) s’arrêter    
     scene black with Dissolve(0.1)
     pause 0.2
-    scene bg metro with Dissolve(0.1)
+    # scene bg metro with Dissolve(0.1)
 
     stop ambient fadeout 1.0
     jump ch1_scene_8

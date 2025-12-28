@@ -52,6 +52,8 @@ label ch1_scene_8:
 
         elif _return == "pc":
             $ ch1_netflix_done = True
+            stop music fadeout 0.5
+            # Remplacer veille par Zedflix
             show pc_zedflix_anim at pc_chambre_position
             voice "assets/voices/a_voice/a_voice_2.ogg"
             v "Ah bah bravo ! Parce qu’en plus de ton diplôme sponsorisé par Chat GPT, tu comptes binge-watcher sans conséquence ?"
