@@ -1,4 +1,4 @@
-﻿## Ce fichier contient les options qui peuvent être modifiées pour personnaliser
+## Ce fichier contient les options qui peuvent être modifiées pour personnaliser
 ## votre jeu.
 ##
 ## Les lignes qui commencent avec deux dièses '#' sont des commentaires et vous
@@ -53,6 +53,9 @@ define config.has_sound = True
 define config.has_music = True
 define config.has_voice = True
 
+## Définir le volume par défaut de la musique pour mieux entendre les voix
+define config.default_music_volume = 0.4
+
 
 ## Pour autoriser le joueur à réaliser un test de volume, décommenter la ligne
 ## ci-dessous et utilisez-la pour configurer un son d’exemple.
@@ -65,7 +68,7 @@ define config.has_voice = True
 ## diffusé quand le joueur sera sur le menu principal. Ce son se poursuivra dans
 ## le jeu, jusqu’à ce qu'il soit stoppé ou qu’un autre fichier soit joué.
 
-# define config.main_menu_music = "main-menu-theme.ogg"
+define config.main_menu_music = "assets/soundtracks/soundtrack_wings-of-wonder_menu1_compressed.ogg"
 
 
 ## Transitions #################################################################
@@ -132,7 +135,7 @@ default preferences.text_cps = 0
 ## attente. Des valeurs réputées correctes sont comprises dans une plage allant
 ## de 0 à 30.
 
-default preferences.afm_time = 15
+default preferences.afm_time = 2
 
 
 ## Répertoire de sauvegarde ####################################################
@@ -198,8 +201,8 @@ init python:
 
     ## Pour archiver les fichiers, choisissez la valeur « archive ».
 
-    # build.classify('game/**.png', 'archive')
-    # build.classify('game/**.jpg', 'archive')
+    # build.classify('game/**.webp', 'archive')
+    # build.classify('game/**.webp', 'archive')
 
     ## Les fichiers correspondant au format de documentation sont dupliqués pour
     ## les compilation sur Mac, c'est pourquoi ils apparaissent deux fois dans
@@ -221,3 +224,8 @@ init python:
 ## slash.
 
 # define build.itch_project = "renpytom/test-project"
+
+init python:
+    # Désactiver l'input HTML natif du navigateur sur la version Web
+    # Cela force Ren'Py à utiliser notre bel écran personnalisé.
+    config.web_input = False

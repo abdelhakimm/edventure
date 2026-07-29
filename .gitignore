@@ -1,0 +1,18 @@
+# Ren'Py compiled scripts
+*.rpyc
+game/*.rpyc
+game/**/*.rpyc
+
+# Ren'Py saves and trace files
+game/saves/
+*.save
+
+# Temporary utility scripts
+game/check_images.py
+game/convert_png_to_webp.py
+game/fix_nw.py
+
+# System & OS
+.DS_Store
+Thumbs.db
+__pycache__/

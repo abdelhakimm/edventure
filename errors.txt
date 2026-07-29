@@ -2,9 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/ch1_scenes_1_7.rpy", line 4: expected end of line
-    stop music  1.0
-                ^
+File "game/ch3_minigames.rpy", line 315: 'bold' is not a keyword argument or valid child of the textbutton statement.
+    bold True
+        ^
 
 Ren'Py Version: Ren'Py 8.5.0.25111603
-Fri Dec 12 11:45:45 2025
+Tue Jul 28 15:07:05 2026

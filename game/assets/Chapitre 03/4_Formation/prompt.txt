@@ -1,0 +1,6 @@
+Analyse le fichier Excel contenant les avis clients.
+Ignore les avis sans commentaire.
+Considère comme moins prioritaires les avis datant de plus de 5 ans.
+Ignore les commentaires trop courts pour être interprétés.
+Classe les avis en positifs (4-5★), mitigés (3★) et négatifs (1-2★).
+Identifie les principaux thèmes, les attentes des clients et propose une synthèse.

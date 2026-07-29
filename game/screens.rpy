@@ -1,4 +1,4 @@
-﻿################################################################################
+################################################################################
 ## Initialisation
 ################################################################################
 
@@ -42,38 +42,38 @@ style prompt_text is gui_text:
 
 style bar:
     ysize gui.bar_size
-    left_bar Frame("gui/bar/left.png", gui.bar_borders, tile=gui.bar_tile)
-    right_bar Frame("gui/bar/right.png", gui.bar_borders, tile=gui.bar_tile)
+    left_bar Frame("gui/bar/left.webp", gui.bar_borders, tile=gui.bar_tile)
+    right_bar Frame("gui/bar/right.webp", gui.bar_borders, tile=gui.bar_tile)
 
 style vbar:
     xsize gui.bar_size
-    top_bar Frame("gui/bar/top.png", gui.vbar_borders, tile=gui.bar_tile)
-    bottom_bar Frame("gui/bar/bottom.png", gui.vbar_borders, tile=gui.bar_tile)
+    top_bar Frame("gui/bar/top.webp", gui.vbar_borders, tile=gui.bar_tile)
+    bottom_bar Frame("gui/bar/bottom.webp", gui.vbar_borders, tile=gui.bar_tile)
 
 style scrollbar:
     ysize gui.scrollbar_size
-    base_bar Frame("gui/scrollbar/horizontal_[prefix_]bar.png", gui.scrollbar_borders, tile=gui.scrollbar_tile)
-    thumb Frame("gui/scrollbar/horizontal_[prefix_]thumb.png", gui.scrollbar_borders, tile=gui.scrollbar_tile)
+    base_bar Frame("gui/scrollbar/horizontal_[prefix_]bar.webp", gui.scrollbar_borders, tile=gui.scrollbar_tile)
+    thumb Frame("gui/scrollbar/horizontal_[prefix_]thumb.webp", gui.scrollbar_borders, tile=gui.scrollbar_tile)
 
 style vscrollbar:
     xsize gui.scrollbar_size
-    base_bar Frame("gui/scrollbar/vertical_[prefix_]bar.png", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
-    thumb Frame("gui/scrollbar/vertical_[prefix_]thumb.png", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
+    base_bar Frame("gui/scrollbar/vertical_[prefix_]bar.webp", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
+    thumb Frame("gui/scrollbar/vertical_[prefix_]thumb.webp", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
 
 style slider:
     ysize gui.slider_size
-    base_bar Frame("gui/slider/horizontal_[prefix_]bar.png", gui.slider_borders, tile=gui.slider_tile)
-    thumb "gui/slider/horizontal_[prefix_]thumb.png"
+    base_bar Frame("gui/slider/horizontal_[prefix_]bar.webp", gui.slider_borders, tile=gui.slider_tile)
+    thumb "gui/slider/horizontal_[prefix_]thumb.webp"
 
 style vslider:
     xsize gui.slider_size
-    base_bar Frame("gui/slider/vertical_[prefix_]bar.png", gui.vslider_borders, tile=gui.slider_tile)
-    thumb "gui/slider/vertical_[prefix_]thumb.png"
+    base_bar Frame("gui/slider/vertical_[prefix_]bar.webp", gui.vslider_borders, tile=gui.slider_tile)
+    thumb "gui/slider/vertical_[prefix_]thumb.webp"
 
 
 style frame:
     padding gui.frame_borders.padding
-    background Frame("gui/frame.png", gui.frame_borders, tile=gui.frame_tile)
+    background Frame("gui/frame.webp", gui.frame_borders, tile=gui.frame_tile)
 
 
 
@@ -108,6 +108,13 @@ screen say(who, what):
                 text who id "who"
 
         text what id "what"
+        
+        ## Indicateur "click to continue" - triangle qui clignote
+        ## S'affiche seulement quand le texte est complètement affiché
+        if not renpy.is_skipping():
+            text "▼":
+                style "say_continue_indicator"
+                at say_continue_blink
 
 
     ## Si il y a une side image, l'afficher au-dessus du texte. Ne pas
@@ -135,7 +142,7 @@ style window:
     yalign gui.textbox_yalign
     ysize gui.textbox_height
 
-    background Image("gui/textbox.png", xalign=0.5, yalign=1.0)
+    background Transform(Image("gui/textbox.webp", xalign=0.5, yalign=1.0), alpha=0.6)
 
 style namebox:
     xpos gui.name_xpos
@@ -144,7 +151,7 @@ style namebox:
     ypos gui.name_ypos
     ysize gui.namebox_height
 
-    background Frame("gui/namebox.png", gui.namebox_borders, tile=gui.namebox_tile, xalign=gui.name_xalign)
+    background Frame("gui/namebox.webp", gui.namebox_borders, tile=gui.namebox_tile, xalign=gui.name_xalign)
     padding gui.namebox_borders.padding
 
 style say_label:
@@ -161,6 +168,28 @@ style say_dialogue:
 
     adjust_spacing False
 
+## Animation pour l'indicateur "click to continue"
+## Plus visible : clignotement + rebond
+transform say_continue_blink:
+    alpha 0.3
+    yoffset 0
+    parallel:
+        linear 0.5 alpha 1.0
+        linear 0.5 alpha 0.3
+        repeat
+    parallel:
+        ease 0.6 yoffset -5
+        ease 0.6 yoffset 0
+        repeat
+
+## Style pour l'indicateur "click to continue"
+style say_continue_indicator:
+    color "#ffffff"
+    size 45
+    xalign 0.97
+    yalign 0.92
+    outlines [(3, "#000000", 0, 0)]
+
 ## Écran de saisie #############################################################
 ##
 ## Cet écran est utilisé pour afficher renpy.input. Le paramètre prompt est
@@ -174,16 +203,44 @@ style say_dialogue:
 screen input(prompt):
     style_prefix "input"
 
-    window:
+    # Formulaire centré
+    vbox:
+        xalign 0.5
+        yalign 0.5
+        spacing 25
 
+        text prompt:
+            xalign 0.5
+            size 40
+            color "#ffffff"
+            outlines [(2, "#000000", 0, 0)]
+
+        frame:
+            xalign 0.5
+            xsize 450
+            ysize 65
+            background Frame(Solid("#000000AA"), 10, 10) # Boîte semi-transparente élégante
+            padding (15, 10)
+
+            input id "input":
+                xalign 0.5
+                yalign 0.5
+                color "#FFD700"
+                size 32
+
+    # Utiliser le hint de plein écran
+    use fullscreen_hint
+
+screen fullscreen_hint():
+    zorder 101
+    # Indication pour le plein écran (version web/mobile)
+    if renpy.variant("web") or renpy.variant("mobile"):
         vbox:
-            xanchor gui.dialogue_text_xalign
-            xpos gui.dialogue_xpos
-            xsize gui.dialogue_width
-            ypos gui.dialogue_ypos
-
-            text prompt style "input_prompt"
-            input id "input"
+            xpos 180
+            yalign 0.90
+            spacing -5
+            text "Mettre le jeu en plein écran" size 22 color "#ffffff" outlines [(2, "#000000", 0, 0)]
+            text "↙" size 45 color "#FFD700" outlines [(2, "#000000", 0, 0)] xalign 0.15
 
 style input_prompt is default
 
@@ -212,14 +269,24 @@ screen choice(items):
             textbutton i.caption action i.action
 
 
+## Invite affichée au-dessus des boutons "Un homme" / "Une femme"
+screen gender_prompt():
+    text "Tu es...":
+        xalign 0.5
+        yalign 0.5
+        yoffset -130
+        size 40
+        color "#ffffff"
+        outlines [(2, "#000000", 0, 0)]
+
+
 style choice_vbox is vbox
 style choice_button is button
 style choice_button_text is button_text
 
 style choice_vbox:
     xalign 0.5
-    ypos 405
-    yanchor 0.5
+    yalign 0.5
 
     spacing gui.choice_spacing
 
@@ -244,18 +311,52 @@ screen quick_menu():
 
         hbox:
             style_prefix "quick"
+            xalign 0.02
+            yalign 0.98
+            spacing 15
 
-            xalign 0.5
-            yalign 1.0
+            # Bouton Retour
+            button:
+                style "fullscreen_button"
+                action Rollback()
+                text "🔙":
+                    size 28
+                    color "#FFD700"
+                    yalign 0.5
 
-            textbutton _("Retour") action Rollback()
-            textbutton _("Historique") action ShowMenu('history')
-            textbutton _("Avance rapide") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("Auto") action Preference("auto-forward", "toggle")
-            textbutton _("Sauvegarde") action ShowMenu('save')
-            textbutton _("Sauvegarde R.") action QuickSave()
-            textbutton _("Chargement R.") action QuickLoad()
-            textbutton _("Préf.") action ShowMenu('preferences')
+            # Bouton Pause
+            button:
+                style "fullscreen_button"
+                action ShowMenu()
+                text "⏸️":
+                    size 28
+                    color "#FFD700"
+                    yalign 0.5
+
+            # Bouton Plein écran
+            if renpy.variant("web") or renpy.variant("mobile"):
+                button:
+                    style "fullscreen_button"
+                    action Preference("display", "toggle")
+                    hbox:
+                        spacing 6
+                        yalign 0.5
+                        text "⛶":
+                            size 24
+                            color "#FFD700"
+                            yalign 0.5
+                        text _("Plein écran"):
+                            style "quick_button_text"
+                            yalign 0.5
+
+            # Bouton Préférences (Roue crantée, sans texte)
+            button:
+                style "fullscreen_button"
+                action ShowMenu('preferences')
+                text "⚙":
+                    size 28
+                    color "#FFD700"
+                    yalign 0.5
 
 
 ## Ce code garantit que le menu d’accès rapide sera affiché dans le jeu, tant
@@ -274,6 +375,13 @@ style quick_button:
 style quick_button_text:
     properties gui.text_properties("quick_button")
 
+style fullscreen_button:
+    properties gui.button_properties("quick_button")
+    background Frame("#1a3a5ccc", 6, 6)
+    hover_background Frame("#2a5a8ccc", 6, 6)
+    padding (14, 6)
+    yalign 0.5
+
 
 ################################################################################
 ## Screens du menu principal et du menu de jeu
@@ -282,7 +390,12 @@ style quick_button_text:
 ## Écran de navigation #########################################################
 ##
 ## Cet écran est disponible dans le menu principal et dans le menu de jeu. Il
-## fournit l’accès aux autres menus et permet le démarrage du jeu.
+## fournit l'accès aux autres menus et permet le démarrage du jeu.
+##
+## Écran de navigation #########################################################
+##
+## Cet écran est disponible dans le menu principal et dans le menu de jeu. Il
+## fournit l'accès aux autres menus et permet le démarrage du jeu.
 
 screen navigation():
 
@@ -340,6 +453,9 @@ style navigation_button:
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
+    idle_color "#e0e0e0"
+    hover_color "#ffffff"
+    outlines [ (2, "#000000", 0, 0) ]
 
 
 ## Écran du menu principal #####################################################
@@ -353,26 +469,28 @@ screen main_menu():
     ## Ceci assure que tout autre screen de menu est remplacé.
     tag menu
 
-    add gui.main_menu_background
+    ## Image de fond qui remplit tout l'écran
+    add gui.main_menu_background:
+        xalign 0.5
+        yalign 0.5
+        xysize (1920, 1080)
 
     ## Cette frame vide obscurcit le menu principal.
-    frame:
-        style "main_menu_frame"
+    #frame:
+    #    style "main_menu_frame"
 
     ## L'instruction use inclut un autre écran à l'intérieur de celui-ci. Le
     ## vrai contenu du menu principal se trouve dans l'écran "navigation".
     use navigation
 
-    if gui.show_name:
-
-        vbox:
-            style "main_menu_vbox"
-
-            text "[config.name!t]":
-                style "main_menu_title"
-
-            text "[config.version]":
-                style "main_menu_version"
+    #if gui.show_name:
+    #
+    #    vbox:
+    #        style "main_menu_vbox"
+    #
+    #
+    #        text "[config.version]":
+    #            style "main_menu_version"
 
 
 style main_menu_frame is empty
@@ -385,7 +503,7 @@ style main_menu_frame:
     xsize 420
     yfill True
 
-    background "gui/overlay/main_menu.png"
+    background Transform("gui/overlay/main_menu.webp", alpha=0.5)
 
 style main_menu_vbox:
     xalign 1.0
@@ -502,7 +620,7 @@ style game_menu_outer_frame:
     bottom_padding 45
     top_padding 180
 
-    background "gui/overlay/game_menu.png"
+    background "gui/overlay/game_menu.webp"
 
 style game_menu_navigation_frame:
     xsize 420
@@ -854,7 +972,7 @@ style radio_vbox:
 
 style radio_button:
     properties gui.button_properties("radio_button")
-    foreground "gui/button/radio_[prefix_]foreground.png"
+    foreground "gui/button/radio_[prefix_]foreground.webp"
 
 style radio_button_text:
     properties gui.text_properties("radio_button")
@@ -864,7 +982,7 @@ style check_vbox:
 
 style check_button:
     properties gui.button_properties("check_button")
-    foreground "gui/button/check_[prefix_]foreground.png"
+    foreground "gui/button/check_[prefix_]foreground.webp"
 
 style check_button_text:
     properties gui.text_properties("check_button")
@@ -1162,7 +1280,7 @@ screen confirm(message, yes_action, no_action):
 
     style_prefix "confirm"
 
-    add "gui/overlay/confirm.png"
+    add "gui/overlay/confirm.webp"
 
     frame:
 
@@ -1194,7 +1312,7 @@ style confirm_button is gui_medium_button
 style confirm_button_text is gui_medium_button_text
 
 style confirm_frame:
-    background Frame([ "gui/confirm_frame.png", "gui/frame.png"], gui.confirm_frame_borders, tile=gui.frame_tile)
+    background Frame([ "gui/confirm_frame.webp", "gui/frame.webp"], gui.confirm_frame_borders, tile=gui.frame_tile)
     padding gui.confirm_frame_borders.padding
     xalign .5
     yalign .5
@@ -1255,7 +1373,7 @@ style skip_triangle is skip_text
 
 style skip_frame:
     ypos gui.skip_ypos
-    background Frame("gui/skip.png", gui.skip_frame_borders, tile=gui.frame_tile)
+    background Frame("gui/skip.webp", gui.skip_frame_borders, tile=gui.frame_tile)
     padding gui.skip_frame_borders.padding
 
 style skip_text:
@@ -1300,11 +1418,12 @@ style notify_text is gui_text
 style notify_frame:
     ypos gui.notify_ypos
 
-    background Frame("gui/notify.png", gui.notify_frame_borders, tile=gui.frame_tile)
+    background Frame("gui/notify.webp", gui.notify_frame_borders, tile=gui.frame_tile)
     padding gui.notify_frame_borders.padding
 
 style notify_text:
     properties gui.text_properties("notify")
+    size 40
 
 
 ## Écran NVL ###################################################################
@@ -1382,7 +1501,7 @@ style nvl_window:
     xfill True
     yfill True
 
-    background "gui/nvl.png"
+    background "gui/nvl.webp"
     padding gui.nvl_borders.padding
 
 style nvl_entry:
@@ -1476,8 +1595,8 @@ style bubble_what:
     layout "subtitle"
     color "#000"
 
-define bubble.frame = Frame("gui/bubble.png", 55, 55, 55, 95)
-define bubble.thoughtframe = Frame("gui/thoughtbubble.png", 55, 55, 55, 55)
+define bubble.frame = Frame("gui/bubble.webp", 55, 55, 55, 95)
+define bubble.thoughtframe = Frame("gui/thoughtbubble.webp", 55, 55, 55, 55)
 
 define bubble.properties = {
     "bottom_left" : {
@@ -1535,39 +1654,77 @@ screen quick_menu():
 
         hbox:
             style_prefix "quick"
+            xalign 0.02
+            yalign 0.98
+            spacing 15
 
-            xalign 0.5
-            yalign 1.0
+            # Bouton Retour
+            button:
+                style "fullscreen_button"
+                action Rollback()
+                text "🔙":
+                    size 28
+                    color "#FFD700"
+                    yalign 0.5
 
-            textbutton _("Retour") action Rollback()
-            textbutton _("Avance rapide") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("Auto") action Preference("auto-forward", "toggle")
-            textbutton _("Menu") action ShowMenu()
+            # Bouton Pause
+            button:
+                style "fullscreen_button"
+                action ShowMenu()
+                text "⏸️":
+                    size 28
+                    color "#FFD700"
+                    yalign 0.5
+
+            # Bouton Plein écran
+            if renpy.variant("web") or renpy.variant("mobile"):
+                button:
+                    style "fullscreen_button"
+                    action Preference("display", "toggle")
+                    hbox:
+                        spacing 6
+                        yalign 0.5
+                        text "🔳":
+                            size 24
+                            color "#FFD700"
+                            yalign 0.5
+                        text _("Plein écran"):
+                            style "quick_button_text"
+                            yalign 0.5
+
+            # Bouton Préférences (Roue crantée, sans texte)
+            button:
+                style "fullscreen_button"
+                action ShowMenu('preferences')
+                text "⚙":
+                    size 28
+                    color "#FFD700"
+                    yalign 0.5
 
 
 style window:
     variant "small"
-    background "gui/phone/textbox.png"
+    background Transform(Image("gui/phone/textbox.webp", xalign=0.5, yalign=1.0), alpha=0.6)
 
 style radio_button:
     variant "small"
-    foreground "gui/phone/button/radio_[prefix_]foreground.png"
+    foreground "gui/phone/button/radio_[prefix_]foreground.webp"
 
 style check_button:
     variant "small"
-    foreground "gui/phone/button/check_[prefix_]foreground.png"
+    foreground "gui/phone/button/check_[prefix_]foreground.webp"
 
 style nvl_window:
     variant "small"
-    background "gui/phone/nvl.png"
+    background "gui/phone/nvl.webp"
 
 style main_menu_frame:
     variant "small"
-    background "gui/phone/overlay/main_menu.png"
+    background "gui/phone/overlay/main_menu.webp"
 
 style game_menu_outer_frame:
     variant "small"
-    background "gui/phone/overlay/game_menu.png"
+    background "gui/phone/overlay/game_menu.webp"
 
 style game_menu_navigation_frame:
     variant "small"
@@ -1584,38 +1741,38 @@ style pref_vbox:
 style bar:
     variant "small"
     ysize gui.bar_size
-    left_bar Frame("gui/phone/bar/left.png", gui.bar_borders, tile=gui.bar_tile)
-    right_bar Frame("gui/phone/bar/right.png", gui.bar_borders, tile=gui.bar_tile)
+    left_bar Frame("gui/phone/bar/left.webp", gui.bar_borders, tile=gui.bar_tile)
+    right_bar Frame("gui/phone/bar/right.webp", gui.bar_borders, tile=gui.bar_tile)
 
 style vbar:
     variant "small"
     xsize gui.bar_size
-    top_bar Frame("gui/phone/bar/top.png", gui.vbar_borders, tile=gui.bar_tile)
-    bottom_bar Frame("gui/phone/bar/bottom.png", gui.vbar_borders, tile=gui.bar_tile)
+    top_bar Frame("gui/phone/bar/top.webp", gui.vbar_borders, tile=gui.bar_tile)
+    bottom_bar Frame("gui/phone/bar/bottom.webp", gui.vbar_borders, tile=gui.bar_tile)
 
 style scrollbar:
     variant "small"
     ysize gui.scrollbar_size
-    base_bar Frame("gui/phone/scrollbar/horizontal_[prefix_]bar.png", gui.scrollbar_borders, tile=gui.scrollbar_tile)
-    thumb Frame("gui/phone/scrollbar/horizontal_[prefix_]thumb.png", gui.scrollbar_borders, tile=gui.scrollbar_tile)
+    base_bar Frame("gui/phone/scrollbar/horizontal_[prefix_]bar.webp", gui.scrollbar_borders, tile=gui.scrollbar_tile)
+    thumb Frame("gui/phone/scrollbar/horizontal_[prefix_]thumb.webp", gui.scrollbar_borders, tile=gui.scrollbar_tile)
 
 style vscrollbar:
     variant "small"
     xsize gui.scrollbar_size
-    base_bar Frame("gui/phone/scrollbar/vertical_[prefix_]bar.png", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
-    thumb Frame("gui/phone/scrollbar/vertical_[prefix_]thumb.png", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
+    base_bar Frame("gui/phone/scrollbar/vertical_[prefix_]bar.webp", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
+    thumb Frame("gui/phone/scrollbar/vertical_[prefix_]thumb.webp", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
 
 style slider:
     variant "small"
     ysize gui.slider_size
-    base_bar Frame("gui/phone/slider/horizontal_[prefix_]bar.png", gui.slider_borders, tile=gui.slider_tile)
-    thumb "gui/phone/slider/horizontal_[prefix_]thumb.png"
+    base_bar Frame("gui/phone/slider/horizontal_[prefix_]bar.webp", gui.slider_borders, tile=gui.slider_tile)
+    thumb "gui/phone/slider/horizontal_[prefix_]thumb.webp"
 
 style vslider:
     variant "small"
     xsize gui.slider_size
-    base_bar Frame("gui/phone/slider/vertical_[prefix_]bar.png", gui.vslider_borders, tile=gui.slider_tile)
-    thumb "gui/phone/slider/vertical_[prefix_]thumb.png"
+    base_bar Frame("gui/phone/slider/vertical_[prefix_]bar.webp", gui.vslider_borders, tile=gui.slider_tile)
+    thumb "gui/phone/slider/vertical_[prefix_]thumb.webp"
 
 style slider_vbox:
     variant "small"
@@ -1633,8 +1790,8 @@ screen ch1_interaction_phone_pc():
     # Téléphone
     imagebutton:
         at Transform(zoom=0.5) # Changez 0.5 pour modifier la taille (1.0 = 100%)
-        idle "assets/ui/phone_icon.png"
-        hover "assets/ui/phone_icon_hover.png"
+        idle "ui_phone_icon"
+        hover "ui_phone_icon_hover"
         xpos 550
         ypos 710
         action SetVariable("ch1_phone_done", True)
@@ -1642,8 +1799,8 @@ screen ch1_interaction_phone_pc():
     # PC portable
     imagebutton:
         at Transform(zoom=0.7) # Changez 0.5 pour modifier la taille (1.0 = 100%)
-        idle "assets/ui/pc_icon.png"
-        hover "assets/ui/pc_icon_hover.png"
+        idle "ui_pc_icon"
+        hover "ui_pc_icon_hover"
         xpos 950
         ypos 710
         action SetVariable("ch1_pc_done", True)

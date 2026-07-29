@@ -1,16 +1,6 @@
-﻿label start:
-    scene black
-    with None
-
-    play music "assets/soundtracks/soundtrack_menu.ogg" fadein 2.0
-
-    # Intro Title
-    show text "{size=80}EDVENTURE{/size}" with Dissolve(2.0)
-    pause 2.0
-    hide text with Dissolve(1.5)
-
-    pause 0.5
-
+## Label de démarrage (demande de prénom, etc.)
+label start:
+    scene bgMenu
     # Ask for player name
     python:
         name_input = renpy.input("Comment t'appelles-tu ?", length=32)
@@ -22,13 +12,36 @@
             player_name = "Alex" # Nom par défaut
 
     # Ask for player gender
+    show screen fullscreen_hint
+    show screen gender_prompt
     menu:
-        "Tu es..."
-        
         "Un homme":
             $ player_gender = "m"
-        
+
         "Une femme":
             $ player_gender = "f"
 
-    jump ch1_scene_1
+    hide screen gender_prompt
+    hide screen fullscreen_hint
+
+    # DEBUG : Choix du chapitre (à retirer en production)
+    menu:
+        "Par quel chapitre commencer ?"
+        
+        "Chapitre 1":
+            call exec_preloader
+            jump ch1_scene_1
+        
+        "Chapitre 2 (debug)":
+            call exec_preloader
+            jump ch2_alg_init
+
+        "Mi-Chapitre 2 (debug)":
+            call exec_preloader
+            jump ch2_scene_bagdad
+
+        "Chapitre 3 (debug)":
+            call exec_preloader
+            jump ch3_scene_1
+
+
