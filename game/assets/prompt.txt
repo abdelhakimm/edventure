@@ -1,0 +1,8 @@
+Analyse le fichier Excel contenant les avis clients en appliquant les règles suivantes :
+
+Conserve uniquement les avis contenant un commentaire d'au moins trois mots.
+
+- Indique le nombre total d'avis retenus pour l'analyse ainsi que leur répartition entre avis positifs (notes 4-5), mitigés (note 3) et négatifs (notes 1-2).
+- Calcule la note moyenne des avis retenus pour l'analyse, arrondie à deux décimales.
+- Considère les avis datant de plus de cinq ans comme moins prioritaires dans ton analyse, sans les exclure.
+- Identifie les principales attentes exprimées par les clients dans leurs commentaires.

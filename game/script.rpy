@@ -1,6 +1,13 @@
 ## Label de démarrage (demande de prénom, etc.)
 label start:
     scene bgMenu
+    
+    # 1. Pop-up Safari
+    call screen popup_safari
+
+    # 2. Pop-up À propos des options
+    call screen popup_options
+
     # Ask for player name
     python:
         name_input = renpy.input("Comment t'appelles-tu ?", length=32)

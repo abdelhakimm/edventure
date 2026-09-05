@@ -1,0 +1,13 @@
+À partir du fichier Excel avis_superette contenant les avis clients, mesure la récurrence des attentes suivantes. Analyse uniquement les avis contenant un commentaire d'au moins trois mots :
+
+1. Rénover le magasin
+2. Proposer des prix plus compétitifs
+3. Améliorer la qualité des fruits et légumes
+4. Proposer une plus grande variété de produits
+5. Développer une offre bio et vrac
+6. Mettre en place des services numériques (commande en ligne, Click & Collect, livraison)
+7. Améliorer la gestion des stocks (ruptures et dates de péremption)
+8. Mieux respecter les horaires annoncés
+9. Fluidifier le passage en caisse
+
+Pour chaque attente, indique le nombre d'avis dans lesquels elle est clairement exprimée, même lorsqu'elle est formulée avec des mots différents. Ne comptabilise un avis que lorsque son contenu permet de le rattacher clairement à l'attente concernée. En cas d'ambiguïté, ne comptabilise pas.

@@ -529,12 +529,19 @@ label .cuisson_clic:
 # ==========================================================
 label ch2_scene_5:
     
-    stop music fadeout 2.0
+    # Transition par la cuisine (table vide) : le joueur clique sur la flèche pour aller dans sa chambre
+    stop music fadeout 1.0
+    $ renpy.music.set_volume(1.0, channel='music')
+    play music "assets/soundtracks/soundtrack_empty_room.ogg" fadein 1.0 volume 1.0
+    scene bg_kitchen_empty_table with fade
+    call screen ch2_kitchen_transition_screen
+
     
     # Chambre de jour chapitre 2
     scene bg_room_day with fade
     show obj_pc_room_day zorder 2
     show obj_radio_room_day zorder 2
+
     
     # Musique chambre (placeholder)
     # play music "assets/soundtracks/soundtrack_chambre_jour.ogg" fadein 2.0 volume 0.3
@@ -545,19 +552,22 @@ label ch2_scene_5:
     # Sonnerie téléphone (boucle)
     play sound "assets/Chapitre 02/ringtone-call.ogg" loop
     $ superphone_ringing = True
+    $ phone_disabled = False
     
 label .room_interaction:
     call screen ch2_room_clicks
     
     if _return == "radio":
-        # Jouer la chanson 2 avec animation de la radio (rebond au rythme de la musique)
-        show obj_radio_room_day at radio_playing_bounce zorder 2
-        play music "assets/soundtracks/radio/À quoi sert vraiment l_exigenceV3.mp3" fadein 1.0 volume 0.5
+        # Jouer la chanson 2 avec la véritable animation de la radio (65 frames)
+        show obj_radio_room_day_anim zorder 2
+        $ renpy.music.set_volume(1.0, channel='music')
+        play music "assets/soundtracks/radio/À quoi sert vraiment l_exigenceV3.mp3" fadein 1.0 volume 1.0
         
-        n "..."
-        pause 3.0
+        "{cps=0}{i}Tu veux un corps stylé ?\nRouler en GT ?\nMaison de rêve, vue sur la baie, que le monde soit à tes pieds ?\nTu ferais mieux d'bosser,\nVa bosser, bosser, bosser, bosser…{/i}{/cps}{w=18.0}{nw}"
         
-        n "(Encore une chanson sur le travail ?)"
+        $ Preference("auto-forward", "enable")()
+        n "(Encore une chanson sur le travail ?){nw}"
+        $ Preference("auto-forward", "disable")()
         
         stop music fadeout 1.0
         
@@ -594,11 +604,13 @@ label .telephone:
     voice "assets/voices/doc/chapter_2/chapter_2/doc_chap2_16.ogg"
     d "Allô ?! Allô ?! Ah, enfin tu réponds !{nw}"
     
-    # player_m_chap2_10
+    # player_m_chap2_10 (Doc ne parle pas)
+    show doc at center, Transform(zoom=0.32, yalign=0.71) zorder 101
     voice "assets/voices/player_male/chapter_2/player_m_chap2_10.ogg"
     n "Mais…{nw}"
     
     # doc_chap2_17
+    show doc talk at center, Transform(zoom=0.32, yalign=0.71) zorder 101
     voice "assets/voices/doc/chapter_2/chapter_2/doc_chap2_17.ogg"
     d "Pas le temps de discuter, j'ai un sérieux problème à résoudre ! Que signifie le fait qu’un algorithme ne comprenne pas l’implicite ?{nw}"
     
@@ -613,21 +625,26 @@ label .telephone:
             jump ch2_qcm_implicite_faux
 
 label ch2_qcm_implicite_vrai:
+    show doc talk at center, Transform(zoom=0.32, yalign=0.71) zorder 101
     voice "assets/voices/doc/chapter_2/chapter_2/doc_chap2_17b.ogg"
     d "Mais oui ! C'est bien ça !{nw}"
     $ add_experience(15)
+    show screen notify("Vous gagnez 15 points")
     jump ch2_suite_appel
 
 label ch2_qcm_implicite_faux:
+    show doc at center, Transform(zoom=0.32, yalign=0.71) zorder 101
     voice "assets/voices/a_voice/a_voice_chap2_7.ogg"
     la_voix "Absolument pas, réfléchis encore.{nw}"
     menu ch2_qcm_implicite_essai2:
         "Un algorithme peut interpréter le contexte et compléter les informations manquantes à partir de l’intention de l’utilisateur.":
             jump ch2_qcm_implicite_faux2
         "Un algorithme traite uniquement les variables et les situations qui ont été explicitement définies.":
+            show doc talk at center, Transform(zoom=0.32, yalign=0.71) zorder 101
             voice "assets/voices/doc/chapter_2/chapter_2/doc_chap2_17b.ogg"
             d "Mais oui ! C'est bien ça !{nw}"
             $ add_experience(5)
+            show screen notify("Vous gagnez 5 points")
             jump ch2_suite_appel
         "Un algorithme peut s’adapter automatiquement à toutes les situations, même non prévues.":
             jump ch2_qcm_implicite_faux2
@@ -635,10 +652,11 @@ label ch2_qcm_implicite_faux:
             jump ch2_qcm_implicite_faux2
 
 label ch2_qcm_implicite_faux2:
-    # a_voice_chap2_8.ogg
+    show doc at center, Transform(zoom=0.32, yalign=0.71) zorder 101
     voice "assets/voices/a_voice/a_voice_chap2_8.ogg"
     la_voix "Mauvaise réponse… Bon, tu devrais y aller quand même, ça va t’être utile.{nw}"
     jump ch2_suite_appel
+
 
 label ch2_suite_appel:
     # doc_chap2_18
@@ -809,7 +827,6 @@ label ch2_exercices_bagdad:
 label .start_exercise:
     $ bagdad_h1 = "___ 1 ___"
     $ bagdad_h2 = "___ 2 ___"
-    $ bagdad_h3 = "___ 3 ___"
     
     show doc talk at doc_right
     show doc at doc_right
@@ -819,7 +836,7 @@ label .loop:
     $ choice = _return
     
     if choice == "validate":
-        if bagdad_h1 == "TANT QUE" and bagdad_h2 == "AFFICHER" and bagdad_h3 == "FIN TANT QUE":
+        if bagdad_h1 == "TANT QUE" and bagdad_h2 == "FIN TANT QUE":
             jump .success
         else:
             jump .wrong_answer
@@ -834,7 +851,6 @@ label .wrong_answer:
         
         $ bagdad_h1 = "___ 1 ___"
         $ bagdad_h2 = "___ 2 ___"
-        $ bagdad_h3 = "___ 3 ___"
         jump .loop
         
     elif current_essai == 2:
@@ -844,7 +860,6 @@ label .wrong_answer:
         
         $ bagdad_h1 = "___ 1 ___"
         $ bagdad_h2 = "___ 2 ___"
-        $ bagdad_h3 = "___ 3 ___"
         jump .loop
         
     else:
@@ -852,8 +867,7 @@ label .wrong_answer:
         la_voix "Trois erreurs détectées. Assistance pédagogique activée.{nw}"
         
         $ bagdad_h1 = "TANT QUE"
-        $ bagdad_h2 = "AFFICHER"
-        $ bagdad_h3 = "FIN TANT QUE"
+        $ bagdad_h2 = "FIN TANT QUE"
         show screen ch2_bagdad_puzzle_screen
         
         voice "assets/voices/a_voice/a_voice_chap2_11.ogg"
@@ -937,43 +951,42 @@ label ch2_scene_ada:
     d "Cette machine n’a jamais été entièrement construite… mais son principe est fascinant.{nw}"
     show doc amuse at doc_right
     
-    # doc_chap2_32
-    voice "assets/voices/doc/chapter_2/chapter_2/doc_chap2_32.ogg"
+label ch2_machine_analytique_video_loop:
+    # doc_chap2_32 (Nouveau)
+    $ Preference("auto-forward", "enable")()
+    voice "assets/voices/doc_chap2_32.ogg"
     show doc amuse talk at doc_right
-    d "Elle devait fonctionner comme un ordinateur mécanique, capable d’exécuter des instructions, étape par étape, grâce à des engrenages commandés par des cartes perforées.{nw}"
+    d "Il s'inspire du métier à tisser mis au point par le Lyonnais Joseph-Marie Jacquard. Regarde comment ça marche.{nw}"
     show doc amuse at doc_right
-    
-    # doc_chap2_33
-    voice "assets/voices/doc/chapter_2/chapter_2/doc_chap2_33.ogg"
+
+    $ renpy.movie_cutscene("assets/videos/machine_analytique.webm")
+
+label ch2_machine_analytique_choice_loop:
+    # doc_chap2_35 (Nouveau)
+    $ Preference("auto-forward", "enable")()
+    voice "assets/voices/doc_chap2_35.ogg"
     show doc talk at doc_right
-    d "Et ces cartes perforées ne viennent pas de nulle part… Elles s’inspirent d’une machine utilisée dans l’industrie textile, le métier à tisser Jacquard, mis au point par le lyonnais Joseph-Marie Jacquard.{nw}"
+    d "Est-ce que tu comprends maintenant comment un métier à tisser a inspiré la création d'une machine à calculer programmable ? Et comment ce principe a contribué au développement de l'informatique ?{nw}"
     show doc at doc_right
-    
-    # doc_chap2_34
-    voice "assets/voices/doc/chapter_2/chapter_2/doc_chap2_34.ogg"
-    show doc amuse talk at doc_right
-    d "Le principe était simple : les trous dans les cartes déterminaient les motifs du tissu… comme des instructions, regarde comment ça marche.{nw}"
-    show doc amuse at doc_right
-    
-    "{b}LANCEMENT DE LA VIDÉO MACHINE ANALYTIQUE ICI{/b}"
-    
-    # doc_chap2_35
-    voice "assets/voices/doc/chapter_2/chapter_2/doc_chap2_35.ogg"
-    show doc talk at doc_right
-    d "Babbage et Lovelace ont repris cette idée : les cartes ne serviraient plus à tisser des motifs, mais à exécuter des calculs.{nw}"
-    show doc at doc_right
-    
-    # doc_chap2_36
-    voice "assets/voices/doc/chapter_2/chapter_2/doc_chap2_36.ogg"
-    show doc talk at doc_right
-    d "C’est comme ça qu’ils ont transformé une machine à tisser en machine à calculer.{nw}"
-    show doc at doc_right
-    
-    # doc_chap2_36b
-    voice "assets/voices/doc/chapter_2/chapter_2/doc_chap2_36b.ogg"
-    show doc talk at doc_right
-    d "Et voici comment cette idée peut se traduire sous forme d’algorithme.{nw}"
-    show doc at doc_right
+
+    $ Preference("auto-forward", "disable")()
+    menu:
+        "Oui, j'ai tout compris.":
+            $ Preference("auto-forward", "enable")()
+            voice "assets/voices/player_m_chap2_18a.ogg"
+            n "Oui, j'ai tout compris.{nw}"
+            
+            # doc_chap2_36
+            voice "assets/voices/doc_chap2_36.ogg"
+            show doc talk at doc_right
+            d "Très bien, de toute façon tu pourras revoir la vidéo plus tard si tu veux.{nw}"
+            show doc at doc_right
+
+        "Non, relance la vidéo.":
+            $ Preference("auto-forward", "enable")()
+            voice "assets/voices/player_m_chap2_18b.ogg"
+            n "Non, relance la vidéo.{nw}"
+            jump ch2_machine_analytique_video_loop
 
     # EXERCICE ADA - MACHINE ANALYTIQUE
     call ch2_exercices_ada
@@ -994,12 +1007,14 @@ label ch2_scene_ada:
     
     play sound "assets/soundtracks/sound_effects/sound-phone.mp3" volume 1.0
     show expression Transform("assets/Chapitre 02/superphone_regular-wallpaper.webp", xysize=(380, 800)) as phone_bg at superphone_grow zorder 100
-    show expression Transform("assets/ui/icon_superphone_big.webp", xysize=(150, 150)) as phone_app_carte at superphone_grow zorder 101
+    show expression Transform("assets/ui/app-time_travel.webp", xysize=(150, 150)) as phone_app_carte at superphone_grow zorder 101
     
-    d "Pour te féliciter, je t’offre l’application Carte pour ton superphone, tu en auras besoin pour continuer à voyager.{nw}"
+    d "Pour te féliciter, je t’offre l’application Voyage dans le temps pour ton superphone, tu en auras besoin pour continuer ton aventure.{nw}"
+    $ time_travel_unlocked = True
     show doc at doc_right
     
-    show screen notify("Tu obtiens l’application carte pour ton superphone !")
+    show screen notify("Tu obtiens l’application Voyage dans le temps !")
+
     
     # doc_chap2_39
     voice "assets/voices/doc/chapter_2/chapter_2/doc_chap2_39.ogg"

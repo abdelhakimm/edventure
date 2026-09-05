@@ -271,7 +271,8 @@ label ch2_alg_init:
     show doc at doc_right
     
     # Placeholder sounds
-    play sound "assets/soundtracks/sound_effects/sound_timemachine_1.ogg" volume 0.3 loop
+    play sound "assets/soundtracks/sound_effects/sound_timemachine_1.ogg" volume 0.8 loop
+
 
     
     # L’étudiant (player_m_chap2_4.ogg)
@@ -381,7 +382,7 @@ label ch2_alg_init:
 
     # Son de réception du superphone
     window hide
-    play sound "assets/soundtracks/sound_effects/sound-phone.mp3" volume 0.2
+    play sound "assets/soundtracks/sound_effects/sound-phone.mp3" volume 0.5
     
     show expression "assets/Chapitre 02/superphone-darkwallpaper.webp" as superphone at superphone_grow zorder 100
     
@@ -393,6 +394,9 @@ label ch2_alg_init:
     voice "assets/voices/doc/chapter_2/chapter_2/doc_chap2_14.ogg"
     d "Ce superphone gardera une trace de tes progrès et des contenus de ton aventure. Et, avec le temps, de nouvelles fonctionnalités apparaîtront !{nw}"
 
+    # Pop-up d'explication du Superphone avec le schéma d'icônes et la flèche blanche
+    call screen ch2_superphone_tutorial_popup
+
     # (doc_chap2_15.ogg) - Amical
     show doc amuse talk at doc_right
     voice "assets/voices/doc/chapter_2/chapter_2/doc_chap2_15.ogg"
@@ -403,6 +407,7 @@ label ch2_alg_init:
     
     # Apparition de l'icône après la conversation
     $ superphone_unlocked = True
+    $ phone_disabled = True
     show screen superphone_icon
     
     # Fin de cette scène : Effet disparition de la scène (+musique) pendant 3 secondes
@@ -412,12 +417,9 @@ label ch2_alg_init:
     # 2 secondes d'écran noir sans musique avant la scène du réveil
     pause 2.0
     
-    # --- TRANSITION RÉVEIL ET ANIMATION LEVER ---
-    # Musique de la cuisine lancée à faible volume
-    play music "assets/soundtracks/soundtrack_morning.ogg" fadein 2.0 volume 0.1
-    
     # Affichage du plafond avec effet ouverture des yeux
     scene expression "assets/Chapitre 02/ceiling_daylight-compressed.webp" as bg_ceiling
+
     show eyes_opening_anim
     pause 1.5
     hide eyes_opening_anim with dissolve

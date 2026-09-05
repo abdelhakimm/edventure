@@ -40,8 +40,6 @@ label ch1_scene_1:
     
     stop music
     
-    # Cut direct depuis la vidéo d'ouverture (pas de fondu, pour prolonger le mouvement de la vidéo)
-    # We start playing ambient immediately so it's heard during the transition/fade in
     play music "assets/soundtracks/sound_effects/classroom_discussion.ogg" fadein 0.5
 
     scene bg classroom_empty
@@ -282,10 +280,11 @@ label ch1_scene_4:
 
     # Scène 4
     # Le professeur s’adresse à l’étudiant
+    $ prev_music_vol = _preferences.get_volume("music")
+    $ _preferences.set_volume("music", 0.7)
+    
     stop ambient # Coupure nette pour le contraste
-    play music "assets/soundtracks/soundtrack_conflict.ogg" fadein 0.0 volume 0.3 # Démarrage brutal (screamer)
-   
-    # Or loop: play music "assets/soundtracks/soundtrack_conflict-repeat.ogg" loop
+    play music "assets/soundtracks/soundtrack_conflict.ogg" fadein 0.0 volume 0.7 # Démarrage brutal (screamer)
 
     # Cacher l'animation des paupières fermées pour voir la classe en fond (pour tester)
     hide blink_00
@@ -308,6 +307,7 @@ label ch1_scene_4:
             voice "assets/voices/player_male/chapitre_1/player_m_8.ogg"
             n "Je suis désolé, Monsieur, ça ne se reproduira pas…{nw}"
             stop music fadeout 1.0
+            $ _preferences.set_volume("music", prev_music_vol)
             
             $ Preference("auto-forward", "disable")()
             
@@ -328,6 +328,7 @@ label ch1_scene_4:
             # Quitte la salle. [door_slam.ogg]
             play sound "assets/soundtracks/sound_effects/door_slam.ogg"
             stop music fadeout 1.0
+            $ _preferences.set_volume("music", prev_music_vol)
             
             $ Preference("auto-forward", "disable")()
             
@@ -384,8 +385,10 @@ label ch1_scene_6:
     # Effacer la classe et passer au noir pour la transition
     scene black with Dissolve(0.5)
     
-    # D'abord le son de porte du métro
-    play sound "assets/Chapitre 01/2_Métro/sound_door_metro.ogg"
+    # D'abord le son de porte du métro (bip ajusté)
+    play sound "assets/Chapitre 01/2_Métro/sound_door_metro.ogg" volume 0.6
+
+
     
     pause 1.49 # Écran noir de transition pendant la durée de la fermeture de la porte
     

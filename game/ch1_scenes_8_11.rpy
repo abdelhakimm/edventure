@@ -50,11 +50,11 @@ label ch1_scene_8:
               
                 
                 # Afficher les paroles en italique dans la boîte de dialogue
-                "{i}Tu veux un corps stylé ?
+                "{cps=0}{i}Tu veux un corps stylé ?
                 Rouler en GT ?
                 Maison de rêve, vue sur la baie, que le monde soit à tes pieds ?
                 Tu ferais mieux d'bosser,
-                Va bosser, bosser, bosser, bosser…{/i}{w=21.0}{nw}"
+                Va bosser, bosser, bosser, bosser…{/i}{/cps}{w=21.0}{nw}"
                 $ Preference("auto-forward", "enable")()
                 voice "assets/voices/player_male/chapitre_1/player_m_17.ogg"
                 n "(On ne parle que de ça… Etudier, travailler, être productif, réussir… Est-ce que c’est ça, l’objectif d’une vie ?){nw}"
@@ -71,10 +71,8 @@ label ch1_scene_8:
             voice "assets/voices/a_voice/a_voice_1.ogg"
             v "Ah bah bravo ! Parce qu’en plus de ton futur diplôme sponsorisé par Chat GPT, tu comptes mater des séries à longueur de temps ?{nw}"
             voice "assets/voices/player_male/chapitre_1/player_m_18.ogg"
-            n "(Hein ? Qui… Qui parle ? J’deviens fou moi…){nw}"
-            $ Preference("auto-forward", "disable")()
-            
-            pause 6.0
+            n "Hein ? Qui… qui parle ? (Je deviens fou moi...){nw}"
+
             hide pc_zedflix_anim
         
         elif _return == "done":
@@ -201,33 +199,39 @@ screen ch1_path_menu():
             spacing 18
             text "Choisissez votre parcours" size 42 xalign 0.5 outlines [(2, "#000000", 0, 0)]
 
-            textbutton "Développer une entreprise à l’ère de l'IA (Chapitre 2 - Début)":
+            textbutton "Développer une entreprise à l’ère de l'IA":
                 xalign 0.5
+                text_color "#ffffff"
+                text_hover_color "#F9A31A"
+                text_size 26
                 text_outlines [(2, "#000000", 0, 0)]
                 action Return("ch2_alg_init")
 
-            textbutton "Mi-Chapitre 2 (Bagdad - Après Cuisine)":
-                xalign 0.5
-                text_outlines [(2, "#000000", 0, 0)]
-                action Return("ch2_scene_bagdad")
-
-
             textbutton "Initiation à l’algorithmique":
                 xalign 0.5
+                text_color "#888888"
+                text_hover_color "#F9A31A"
                 text_outlines [(2, "#000000", 0, 0)]
                 action None
 
             textbutton "Initiation à l’entrepreneuriat":
                 xalign 0.5
+                text_color "#888888"
+                text_hover_color "#F9A31A"
                 text_outlines [(2, "#000000", 0, 0)]
                 action None
 
             textbutton "Initiation à la comptabilité":
                 xalign 0.5
+                text_color "#888888"
+                text_hover_color "#F9A31A"
                 text_outlines [(2, "#000000", 0, 0)]
                 action None
 
             textbutton "Initiation à la finance":
                 xalign 0.5
+                text_color "#888888"
+                text_hover_color "#F9A31A"
                 text_outlines [(2, "#000000", 0, 0)]
                 action None
+

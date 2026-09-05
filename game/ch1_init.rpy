@@ -68,7 +68,7 @@ define p = Character("Professeur", callback=stop_talking_callback)
 define e = Character("[player_name]", what_prefix="(", what_suffix=")")
 define n = Character("[player_name]")
 define c = Character("Camarade", callback=stop_talking_callback)
-define v = Character("Une voix")  # voix hors-champ
+define v = Character("Voix")  # voix hors-champ
 
 # ---------- BACKGROUNDS ----------
 # Les images originales sont en 3668x2065, on les redimensionne à 1920x1080

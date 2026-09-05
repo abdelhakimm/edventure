@@ -9,7 +9,7 @@ init python:
 # ---------- PERSONNAGES ----------
 define pere = Character("Père", color="#c49a6c")
 define soeur = Character("Sœur", color="#e88fa5")
-define la_voix = Character("Une Voix", color="#ff4444")
+define la_voix = Character("Voix", color="#ff4444")
 define ami = Character("Charlotte", color="#66ccff")
 
 # ---------- SPRITES PÈRE ----------
@@ -147,7 +147,9 @@ default ch2_cafe_placed = {}
 
 # ---------- BACKGROUNDS ----------
 image bg_kitchen = "assets/Chapitre 02/kitchen/bg_kitchen.webp"
+image bg_kitchen_empty_table = "assets/Chapitre 02/kitchen/kitchen_empty_table.webp"
 image bg_cafetiere_zoom = "assets/Chapitre 02/kitchen/cafetierezoom.webp"
+
 image bg_cafetiere_erreur = "assets/Chapitre 02/kitchen/cafetiererrormessage.webp"
 
 # Backgrounds recette - table vide (sans ingrédients) pour superposer les objets
@@ -158,6 +160,139 @@ image bg_recette_complete = "assets/Chapitre 02/kitchen/recette_scene/VN_chap2_B
 # ---------- CHAMBRE JOUR ----------
 image bg_room_day = "assets/Chapitre 02/room_day/bg_room_day.webp"
 image obj_pc_room_day = "assets/Chapitre 02/room_day/pc_room_day.webp"
+image obj_radio_room_day_anim:
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00000.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00001.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00002.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00003.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00004.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00005.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00006.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00007.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00008.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00009.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00010.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00011.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00012.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00013.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00014.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00015.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00016.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00017.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00018.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00019.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00020.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00021.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00022.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00023.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00024.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00025.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00026.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00027.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00028.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00029.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00030.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00031.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00032.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00033.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00034.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00035.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00036.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00037.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00038.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00039.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00040.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00041.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00042.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00043.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00044.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00045.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00046.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00047.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00048.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00049.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00050.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00051.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00052.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00053.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00054.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00055.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00056.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00057.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00058.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00059.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00060.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00061.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00062.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00063.png"
+    pause 0.05
+    "assets/Chapitre 02/room_day/animation_radio/vs_room_day_v_00064.png"
+    pause 0.05
+    repeat
+
 image obj_radio_room_day = "assets/Chapitre 02/room_day/radio_room_day.webp"
 
 # Objets individuels (overlays transparents 1920x1080)

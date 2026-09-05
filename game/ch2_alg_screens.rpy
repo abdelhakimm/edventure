@@ -15,7 +15,8 @@ screen exp_counter():
         hbox:
             spacing 15
             yalign 0.5
-            text "Expérience" size 26 color "#FFD700" bold True outlines [(2, "#000", 0, 0)]
+            text "Expérience" size 26 color "#F9A31A" bold True outlines [(2, "#000", 0, 0)]
+
             text "★ [player_experience]" size 28 color "#FFF" bold True outlines [(2, "#000", 0, 0)]
 
 init python:
@@ -129,7 +130,7 @@ screen ch2_cafe_order():
     # Titre
     text "Remets chaque étape dans l’ordre pour faire un café." xalign 0.8 ypos 180:
         size 30
-        color "#FFD700"
+        color "#F9A31A"
         bold True
         outlines [(2, "#000", 0, 0)]
     
@@ -139,22 +140,31 @@ screen ch2_cafe_order():
         ypos 750
         spacing 20
         
+        textbutton "Recommencer":
+            action Return("reset")
+            text_size 22
+            text_color "#fff"
+            padding (24, 12)
+            background Frame("#F15A22", 8, 8)
+            hover_background Frame("#f47b4e", 8, 8)
+
         if len(ch2_cafe_slots) == len(ch2_cafe_shuffle):
-            textbutton "✅ Valider":
+            textbutton "Valider":
                 action Return("done")
                 text_size 22
                 text_color "#fff"
                 padding (24, 12)
                 background Frame("#4CAF50", 8, 8)
                 hover_background Frame("#66BB6A", 8, 8)
-        
-        textbutton "🔄 Recommencer":
-            action Return("reset")
-            text_size 22
-            text_color "#fff"
-            padding (24, 12)
-            background Frame("#e65100", 8, 8)
-            hover_background Frame("#ff6d00", 8, 8)
+        else:
+            textbutton "Valider":
+                action NullAction()
+                text_size 22
+                text_color "#888888"
+                padding (24, 12)
+                background Frame("#333333", 8, 8)
+
+
     
     draggroup:
         
@@ -172,18 +182,19 @@ screen ch2_cafe_order():
                     ysize 65
                     padding (12, 8)
                     if slot_i in ch2_cafe_slots:
-                        background Frame("#1b5e20cc", 8, 8)
+                        background Frame("#2F4560", 8, 8)
                     else:
-                        background Frame("#2a2a4a88", 8, 8)
+                        background Frame("#2F456088", 8, 8)
                     
                     hbox:
                         spacing 10
                         yalign 0.5
-                        text (str(slot_i) + ".") size 24 color "#FFD700" bold True min_width 40 yalign 0.5
+                        text (str(slot_i) + ".") size 24 color "#F9A31A" bold True min_width 40 yalign 0.5
+
                         if slot_i in ch2_cafe_slots:
-                            text ch2_cafe_etapes[ch2_cafe_slots[slot_i]] size 17 color "#a5d6a7" yalign 0.5
+                            text ch2_cafe_etapes[ch2_cafe_slots[slot_i]] size 17 color "#ffffff" yalign 0.5
                         else:
-                            text "Dépose une étape ici..." size 16 color "#555" yalign 0.5
+                            text "Dépose une étape ici..." size 16 color "#94a3b8" yalign 0.5
         
         # ── ÉTAPES DRAGGABLES (à gauche des slots) ──
         for step_num in ch2_cafe_shuffle:
@@ -196,22 +207,19 @@ screen ch2_cafe_order():
                 ypos ch2_step_start[step_num][1]
                 
                 frame:
-                    xsize 350
+                    xsize 430
                     ysize 65
                     padding (12, 8)
                     if step_num in ch2_cafe_placed:
-                        background Frame("#1b5e20", 8, 8)
+                        background Frame("#2F4560", 8, 8)
                     else:
-                        background Frame("#3a3a5acc", 8, 8)
-                        hover_background Frame("#5a4a8a", 8, 8)
+                        background Frame("#2F4560", 8, 8)
+                        hover_background Frame("#3a577a", 8, 8)
                     
                     text ch2_cafe_etapes[step_num]:
                         size 16
                         yalign 0.5
-                        if step_num in ch2_cafe_placed:
-                            color "#a5d6a7"
-                        else:
-                            color "#eee"
+                        color "#ffffff"
 
 
 # ---------- 4.2 : QCM CAFÉ ----------
@@ -219,23 +227,22 @@ screen ch2_cafe_qcm():
     modal True
     
     frame:
-        xalign 0.5
-        yalign 0.5
-        xsize 800
-        padding (30, 30)
-        background Frame("#222222cc", 10, 10)
+        background Frame("assets/ui/popup_bg_generic.png", 25, 25)
+        align (0.5, 0.5)
+        xsize 820
+        padding (35, 30)
 
         vbox:
-            spacing 15
+            spacing 18
             
             text "Tu n'as pas l'impression qu'il manque quelque chose ?" style "ch2_minigame_title"
             
-            null height 10
+            null height 5
             
-            textbutton "A. Si… j'ai l'impression qu'il manque juste une étape. Un truc tout bête..." action Return("A") style "ch2_qcm_button"
-            textbutton "B. Oui, il manque un bouton \"FAIRE UN CAFÉ\" sur la machine." action Return("B") style "ch2_qcm_button"
-            textbutton "C. Une machine ne devine rien. Si une variable ou une situation n'a pas été prévue à l'avance, tout le système se bloque." action Return("C") style "ch2_qcm_button"
-            textbutton "D. Il y a tout simplement trop d'étapes." action Return("D") style "ch2_qcm_button"
+            textbutton "A. Si… j'ai l'impression qu'il manque juste une étape. Un truc tout bête..." action Return("A") style "ch2_qcm_button" text_color "#ffffff" text_hover_color "#ffffff"
+            textbutton "B. Oui, il manque un bouton \"FAIRE UN CAFÉ\" sur la machine." action Return("B") style "ch2_qcm_button" text_color "#ffffff" text_hover_color "#ffffff"
+            textbutton "C. Une machine ne devine rien. Si une variable ou une situation n'a pas été prévue à l'avance, tout le système se bloque." action Return("C") style "ch2_qcm_button" text_color "#ffffff" text_hover_color "#ffffff"
+            textbutton "D. Il y a tout simplement trop d'étapes." action Return("D") style "ch2_qcm_button" text_color "#ffffff" text_hover_color "#ffffff"
 
 
 
@@ -268,9 +275,10 @@ screen ch2_recette():
     # Positions approximatives des objets sur le canvas 1920x1080
     text "Clique sur les ingrédients pour réaliser la recette \n en respectant les instructions du code." xalign 0.5 ypos 120:
         size 34
-        color "#FFD700"
+        color "#F9A31A"
         bold True
         outlines [(2, "#000", 0, 0)]
+
     # Farine (sac FLOUR) — en bas centre-droite
     button:
         xpos 1300 ypos 485
@@ -309,7 +317,7 @@ screen ch2_recette():
         yalign 0.02
         padding (25, 20)
         xsize 380
-        background Frame("#222222dd", 10, 10)
+        background Frame("assets/ui/popup_bg_generic.png", 25, 25)
         
         vbox:
             spacing 6
@@ -346,7 +354,8 @@ screen ch2_recette():
             null height 15
             
             textbutton "Terminé" action Return("done") style "ch2_action_button" xalign 0.5
-            textbutton "Recommencer" action Return("reset") style "ch2_action_button" xalign 0.5
+            textbutton "Recommencer" action Return("reset") style "ch2_reset_button" xalign 0.5
+
     
     # ---------- BALANCE : affichage du total sous la balance ----------
     frame:
@@ -379,9 +388,10 @@ screen ch2_melange():
     # Consigne de jeu affichée à droite, semblable à la recette des ingrédients
     text "Clique sur le fouet pour remuer la pâte \nen respectant les instructions du code." xalign 0.65 ypos 120:
         size 34
-        color "#FFD700"
+        color "#F9A31A"
         bold True
         outlines [(2, "#000", 0, 0)]
+
         
     # Hotspot sur le fouet pour mélanger (même position que obj_fouet)
     button:
@@ -397,7 +407,7 @@ screen ch2_melange():
         yalign 0.02
         xsize 550
         padding (30, 25)
-        background Frame("#222222dd", 10, 10)
+        background Frame("assets/ui/popup_bg_generic.png", 25, 25)
         
         vbox:
             spacing 6
@@ -412,15 +422,11 @@ screen ch2_melange():
             text "{size=26}{color=#C678DD}Tant que{/color} ({color=#61AFEF}grumeaux{/color} {color=#56B6C2}>{/color} {color=#D19A66}0{/color}):{/size}"
             text "{size=26}    {color=#E06C75}mélanger(){/color}{/size}"
             text "{size=26}    {color=#61AFEF}grumeaux{/color} {color=#56B6C2}={/color} {color=#61AFEF}grumeaux{/color} {color=#56B6C2}-{/color} {color=#D19A66}25{/color}{/size}"
-            text "{size=26}{color=#61AFEF}print{/color}({color=[c_grum]}\"pâte lisse\"{/color}){/size}"
+            text "{size=26}{color=#61AFEF}afficher{/color}({color=[c_grum]}\"pâte lisse\"{/color}){/size}"
             
             null height 15
             
-            if ch2_grumeaux <= 0:
-                text ">> pâte lisse ✓" size 24 color "#4CAF50"
-                textbutton "✅ Terminé" action Return("done") style "ch2_action_button"
-            else:
-                textbutton "Terminé" action Return("done") style "ch2_action_button"
+            textbutton "Terminé" action Return("done") style "ch2_action_button"
 
     # ---------- GRUMEAUX : affichage sous le saladier ----------
     frame:
@@ -429,7 +435,8 @@ screen ch2_melange():
         padding (12, 6)
         background Frame("#11111157", 6, 6)
         
-        text "grumeaux : [ch2_grumeaux]%" size 32 color ("#90ee90" if ch2_grumeaux <= 0 else "#f4a460") bold True xalign 0.5 yalign 0.5
+        text "grumeaux : [ch2_grumeaux]%" size 32 color "#f4a460" bold True xalign 0.5 yalign 0.5
+
 
 
 # ---------- 4.5 : CUISSON CRÊPE ----------
@@ -439,9 +446,10 @@ screen ch2_cuisson():
     # Consigne de jeu affichée à droite
     text "Fais cuire la crêpe \nen respectant les instructions du code." xalign 0.65 ypos 120:
         size 34
-        color "#FFD700"
+        color "#F9A31A"
         bold True
         outlines [(2, "#000", 0, 0)]
+
         
     # ---------- HUD : Pseudo-code + état ----------
     frame:
@@ -449,7 +457,7 @@ screen ch2_cuisson():
         yalign 0.02
         xsize 550
         padding (30, 25)
-        background Frame("#222222dd", 10, 10)
+        background Frame("assets/ui/popup_bg_generic.png", 25, 25)
         
         vbox:
             spacing 6
@@ -466,34 +474,26 @@ screen ch2_cuisson():
             text "{size=26}{color=#C678DD}sinon{/color}:{/size}"
             text "{size=26}    {color=#61AFEF}cuisson_ok{/color} {color=#56B6C2}={/color} {color=#E06C75}Faux (Brûlée){/color}{/size}"
             
-            null height 12
-            
-            # État actuel visuel
-            if ch2_cuisson_etat == "pas_cuite":
-                text "🥞 crêpe pas cuite" size 24 color "#f5deb3"
-            elif ch2_cuisson_etat == "doree":
-                text "🥞 crêpe dorée ✓" size 24 color "#daa520"
-            elif ch2_cuisson_etat == "brulee":
-                text "🥞 crêpe brûlée ✕" size 24 color "#8b0000"
-            
             null height 15
             
             textbutton "⏱ Attendre" action Return("attendre") style "ch2_action_button"
             textbutton "✋ Retirer !" action Return("done") style "ch2_action_button"
 
 
+
 # ---------- STYLES ----------
 style ch2_minigame_title:
     size 26
-    color "#FFD700"
+    color "#F9A31A"
     text_align 0.5
+
     xalign 0.5
     bold True
 
 style ch2_step_button:
     size 18
     color "#ddd"
-    hover_color "#FFD700"
+    hover_color "#F9A31A"
     xsize 600
 
 style ch2_action_button:
@@ -508,17 +508,46 @@ style ch2_action_button_text:
     bold True
     xalign 0.5
 
-style ch2_qcm_button:
-    size 18
-    color "#ddd"
-    hover_color "#FFD700"
-    xsize 700
-    
-style ch2_ingredient_button:
+style ch2_reset_button:
+    background Frame("#F15A22", 8, 8)
+    hover_background Frame("#f47b4e", 8, 8)
+    padding (20, 10)
+    xsize 330
+
+style ch2_reset_button_text:
+    size 24
+    color "#fff"
+    bold True
+    xalign 0.5
+
+style ch2_close_button:
+    background Frame("#F15A22", 8, 8)
+    hover_background Frame("#f47b4e", 8, 8)
+    padding (15, 8)
+
+style ch2_close_button_text:
     size 20
     color "#fff"
-    background Frame("#5C6BC0", 8, 8)
-    hover_background Frame("#7986CB", 8, 8)
+    bold True
+    xalign 0.5
+
+style ch2_qcm_button is button:
+    idle_background Frame(Solid("#000000CC"), 8, 8)
+    hover_background Frame(Solid("#F9A31A"), 8, 8)
+    xsize 720
+    padding (12, 10)
+
+style ch2_qcm_button_text is button_text:
+    size 18
+    idle_color "#ffffff"
+    hover_color "#ffffff"
+    outlines []
+
+style ch2_ingredient_button:
+    size 20
+    color "#ffffff"
+    background Frame("#50B748", 8, 8)
+    hover_background Frame("#64c45c", 8, 8)
     padding (15, 8)
 
 
@@ -566,39 +595,55 @@ init python:
 # ============================================
 default superphone_unlocked = False
 default superphone_ringing = False
+default time_travel_unlocked = False
 
 transform phone_idle:
-    zoom 0.26 alpha 1.0
+    zoom 1.0 alpha 1.0
 
 transform phone_pulse:
-    zoom 0.26
-    ease 0.5 zoom 0.30
-    ease 0.5 zoom 0.26
+    zoom 1.0
+    ease 0.5 zoom 1.08
+    ease 0.5 zoom 1.0
     repeat
 
 transform phone_ring_wave:
-    zoom 0.26 alpha 0.8
-    easeout 1.0 zoom 0.45 alpha 0.0
+    zoom 1.0 alpha 0.8
+    easeout 1.0 zoom 1.4 alpha 0.0
     pause 0.2
     repeat
 
 screen superphone_icon():
     zorder 100
     
-    if superphone_unlocked:
-        if superphone_ringing:
-            # Onde verte (réutilisation de l'icône en fond qui s'étend)
-            add "assets/Chapitre 02/icon_superphone.webp" at phone_ring_wave, Transform(align=(0.95, 0.05))
-            # Icône principale qui pulse
+    $ phone_on = is_phone_available()
+    
+    if phone_on:
+        if getattr(store, "superphone_ringing", False):
+            # Appel du Doc au Chapitre 2 (l'icône pulse et vibre, le clic lance l'appel du Doc)
+            add Transform("assets/ui/phone_icon_green.webp", xysize=(110, 110)) at phone_ring_wave, Transform(align=(0.95, 0.04))
             imagebutton:
-                idle "assets/Chapitre 02/icon_superphone.webp"
+                idle Transform("assets/ui/phone_icon_green.webp", xysize=(110, 110))
+                hover Transform("assets/ui/phone_icon_green.webp", xysize=(120, 120))
                 action Return("phone")
-                at phone_pulse, Transform(align=(0.95, 0.05))
-        else:
+                at phone_pulse, Transform(align=(0.95, 0.04))
+        elif not getattr(store, "ch3_phone_called", True):
+            # Appel du Père au Chapitre 3 (l'icône pulse et vibre, le clic lance l'appel du Père)
+            add Transform("assets/ui/phone_icon_green.webp", xysize=(110, 110)) at phone_ring_wave, Transform(align=(0.95, 0.04))
             imagebutton:
-                idle "assets/Chapitre 02/icon_superphone.webp"
-                action NullAction()
-                at phone_idle, Transform(align=(0.95, 0.05), alpha=0.5, matrixcolor=SaturationMatrix(0.0))
+                idle Transform("assets/ui/phone_icon_green.webp", xysize=(110, 110))
+                hover Transform("assets/ui/phone_icon_green.webp", xysize=(120, 120))
+                action Return("father_call")
+                at phone_pulse, Transform(align=(0.95, 0.04))
+        else:
+            # Mode normal (accès au menu des applications du Superphone)
+            imagebutton:
+                idle Transform("assets/ui/phone_icon_green.webp", xysize=(110, 110))
+                hover Transform("assets/ui/phone_icon_green.webp", xysize=(120, 120))
+                action Show("ch3_superphone_screen")
+                at phone_idle, Transform(align=(0.95, 0.04))
+    else:
+        # Version grisée & non-cliquable pendant dialogues, choix, activités et exercices
+        add Transform("assets/ui/phone_icon_green.webp", xysize=(110, 110), matrixcolor=SaturationMatrix(0.0) * BrightnessMatrix(-0.15)) at Transform(align=(0.95, 0.04))
 
 # ============================================
 # POINT & CLICK - CHAMBRE JOUR
@@ -635,13 +680,14 @@ screen ch2_bagdad_puzzle_screen():
     zorder 100
     
     text "Sélectionne les bonnes conditions pour recharger\nla machine à voyager dans le temps." xalign 0.5 ypos 150:
-        size 26 color "#FFD700" bold True text_align 0.5
+        size 26 color "#F9A31A" bold True text_align 0.5
+
         
     frame:
         xalign 0.5
         ypos 280
         xsize 800
-        background "#1e1e1eed"
+        background Frame("assets/ui/popup_bg_generic.png", 25, 25)
         padding (25, 20)
         
         vbox:
@@ -686,23 +732,9 @@ screen ch2_bagdad_puzzle_screen():
                     text "(gigawatts < 2)" color "#ABB2BF" size 24
                 
                 text "    gigawatts = gigawatts + 0,5" color "#ABB2BF" size 24
+                text "    AFFICHER \"Chargement en cours\"" color "#98C379" size 24
                 
-                hbox:
-                    spacing 5
-                    text "    " size 24
-                    if bagdad_h2.startswith("___"):
-                        fixed:
-                            xysize (120, 28)
-                            yalign 0.5
-                            add Solid("#98C379") size (120, 3) pos (0, 0)
-                            add Solid("#98C379") size (120, 3) pos (0, 25)
-                            add Solid("#98C379") size (3, 28) pos (0, 0)
-                            add Solid("#98C379") size (3, 28) pos (117, 0)
-                    else:
-                        text "{color=#98C379}[bagdad_h2]{/color}" size 24 bold True
-                    text "\"Chargement terminé\"" color "#98C379" size 24
-                
-                if bagdad_h3.startswith("___"):
+                if bagdad_h2.startswith("___"):
                     fixed:
                         xysize (120, 28)
                         add Solid("#61AFEF") size (120, 3) pos (0, 0)
@@ -710,7 +742,10 @@ screen ch2_bagdad_puzzle_screen():
                         add Solid("#61AFEF") size (3, 28) pos (0, 0)
                         add Solid("#61AFEF") size (3, 28) pos (117, 0)
                 else:
-                    text "{color=#61AFEF}[bagdad_h3]{/color}" size 24 bold True
+                    text "{color=#61AFEF}[bagdad_h2]{/color}" size 24 bold True
+
+                text "AFFICHER \"Chargement terminé\"" color "#98C379" size 24
+
             
             # Ligne de séparation
             frame:
@@ -718,12 +753,12 @@ screen ch2_bagdad_puzzle_screen():
                 xfill True
                 ysize 2
                 
-            # Blocs en vrac
+            # Blocs en vrac (2 colonnes)
             hbox:
                 xalign 0.5
-                spacing 30
+                spacing 40
                 
-                # Colonne 1 : Blocs pour le Trou 1
+                # Colonne 1 : Blocs pour le Trou 1 (TANT QUE)
                 vbox:
                     spacing 8
                     for b in ["SI", "TANT QUE", "AFFICHER"]:
@@ -731,7 +766,7 @@ screen ch2_bagdad_puzzle_screen():
                         $ border_c = "#C678DD" if is_selected else "#252526"
                         $ inner_bg = "#2c2c2c" if is_selected else "#1e1e1e"
                         button:
-                            xsize 180
+                            xsize 190
                             ysize 44
                             background border_c
                             action SetVariable("bagdad_h1", b)
@@ -749,44 +784,18 @@ screen ch2_bagdad_puzzle_screen():
                                     xalign 0.5
                                     yalign 0.5
                                     
-                # Colonne 2 : Blocs pour le Trou 2
-                vbox:
-                    spacing 8
-                    for b in ["SINON", "TANT QUE", "AFFICHER"]:
-                        $ is_selected = (bagdad_h2 == b)
-                        $ border_c = "#98C379" if is_selected else "#252526"
-                        $ inner_bg = "#2c2c2c" if is_selected else "#1e1e1e"
-                        button:
-                            xsize 180
-                            ysize 44
-                            background border_c
-                            action SetVariable("bagdad_h2", b)
-                            
-                            frame:
-                                background inner_bg
-                                xfill True
-                                yfill True
-                                padding (5, 5)
-                                
-                                text b:
-                                    size 18
-                                    bold True
-                                    color "#98C379"
-                                    xalign 0.5
-                                    yalign 0.5
-                                    
-                # Colonne 3 : Blocs pour le Trou 3
+                # Colonne 2 : Blocs pour le Trou 2 (FIN TANT QUE)
                 vbox:
                     spacing 8
                     for b in ["FIN SI", "FIN TANT QUE", "FIN AFFICHER"]:
-                        $ is_selected = (bagdad_h3 == b)
+                        $ is_selected = (bagdad_h2 == b)
                         $ border_c = "#61AFEF" if is_selected else "#252526"
                         $ inner_bg = "#2c2c2c" if is_selected else "#1e1e1e"
                         button:
-                            xsize 180
+                            xsize 190
                             ysize 44
                             background border_c
-                            action SetVariable("bagdad_h3", b)
+                            action SetVariable("bagdad_h2", b)
                             
                             frame:
                                 background inner_bg
@@ -806,9 +815,10 @@ screen ch2_bagdad_puzzle_screen():
             hbox:
                 xalign 0.5
                 spacing 20
-                textbutton "Recommencer" action [SetVariable("bagdad_h1", "___ 1 ___"), SetVariable("bagdad_h2", "___ 2 ___"), SetVariable("bagdad_h3", "___ 3 ___")] style "ch2_action_button"
+                textbutton "Recommencer" action [SetVariable("bagdad_h1", "___ 1 ___"), SetVariable("bagdad_h2", "___ 2 ___")] style "ch2_reset_button"
+
                 
-                if not bagdad_h1.startswith("___") and not bagdad_h2.startswith("___") and not bagdad_h3.startswith("___"):
+                if not bagdad_h1.startswith("___") and not bagdad_h2.startswith("___"):
                     textbutton "Valider l'algorithme" action Return("validate") style "ch2_action_button"
 
 # ============================================
@@ -857,12 +867,13 @@ screen ch2_ada_puzzle_screen():
         
         text "Sélectionne les bonnes conditions pour chaque instruction\nafin de faire fonctionner la machine analytique.":
             xalign 0.5
-            size 26 color "#FFD700" bold True text_align 0.5
+            size 26 color "#F9A31A" bold True text_align 0.5
+
             
         frame:
             xalign 0.5
             xsize 800
-            background "#1e1e1eed"
+            background Frame("assets/ui/popup_bg_generic.png", 25, 25)
             padding (25, 20)
             
             vbox:
@@ -1013,7 +1024,31 @@ screen ch2_ada_puzzle_screen():
                 hbox:
                     xalign 0.5
                     spacing 20
-                    textbutton "Recommencer" action [SetVariable("ada_h1", "___ 1 ___"), SetVariable("ada_h2", "___ 2 ___"), SetVariable("ada_h3", "___ 3 ___")] style "ch2_action_button"
+                    textbutton "Recommencer" action [SetVariable("ada_h1", "___ 1 ___"), SetVariable("ada_h2", "___ 2 ___"), SetVariable("ada_h3", "___ 3 ___")] style "ch2_reset_button"
+
                     
                     if not ada_h1.startswith("___") and not ada_h2.startswith("___") and not ada_h3.startswith("___"):
                         textbutton "Valider l'algorithme" action Return("validate") style "ch2_action_button"
+
+# ============================================
+# TRANSITION CUISINE (TABLE VIDE) VERS CHAMBRE
+# ============================================
+transform gentle_arrow_fade:
+    linear 1.8 alpha 0.35
+    linear 1.8 alpha 1.0
+    repeat
+
+screen ch2_kitchen_transition_screen():
+    modal True
+    
+    # Flèche blanche à gauche avec effet fondu très doux
+    imagebutton:
+        idle Transform("assets/ui/icon_directional_white_arrow.png", zoom=0.76)
+        hover Transform("assets/ui/icon_directional_white_arrow.png", zoom=0.76, matrixcolor=BrightnessMatrix(0.25))
+        xpos 20
+        yalign 0.5
+        at gentle_arrow_fade
+        action Return("go_to_bedroom")
+
+
+

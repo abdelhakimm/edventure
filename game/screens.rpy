@@ -225,22 +225,21 @@ screen input(prompt):
             input id "input":
                 xalign 0.5
                 yalign 0.5
-                color "#FFD700"
+                color "#F9A31A"
                 size 32
 
     # Utiliser le hint de plein écran
     use fullscreen_hint
 
+transform pulse_fade:
+    linear 1.2 alpha 0.2
+    linear 1.2 alpha 1.0
+    repeat
+
 screen fullscreen_hint():
-    zorder 101
-    # Indication pour le plein écran (version web/mobile)
-    if renpy.variant("web") or renpy.variant("mobile"):
-        vbox:
-            xpos 180
-            yalign 0.90
-            spacing -5
-            text "Mettre le jeu en plein écran" size 22 color "#ffffff" outlines [(2, "#000000", 0, 0)]
-            text "↙" size 45 color "#FFD700" outlines [(2, "#000000", 0, 0)] xalign 0.15
+    pass
+
+
 
 style input_prompt is default
 
@@ -292,9 +291,15 @@ style choice_vbox:
 
 style choice_button is default:
     properties gui.button_properties("choice_button")
+    idle_background Frame(Solid("#000000CC"), 10, 10)
+    hover_background Frame(Solid("#F9A31ACC"), 10, 10)
 
 style choice_button_text is default:
     properties gui.text_properties("choice_button")
+    idle_color "#ffffff"
+    hover_color "#ffffff"
+    outlines []
+
 
 
 ## Écran des menus rapides #####################################################
@@ -309,54 +314,36 @@ screen quick_menu():
 
     if quick_menu:
 
-        hbox:
+        vbox:
             style_prefix "quick"
-            xalign 0.02
+            xalign 0.015
             yalign 0.98
-            spacing 15
+            spacing 12
 
-            # Bouton Retour
-            button:
-                style "fullscreen_button"
-                action Rollback()
-                text "🔙":
-                    size 28
-                    color "#FFD700"
-                    yalign 0.5
-
-            # Bouton Pause
-            button:
-                style "fullscreen_button"
-                action ShowMenu()
-                text "⏸️":
-                    size 28
-                    color "#FFD700"
-                    yalign 0.5
-
-            # Bouton Plein écran
-            if renpy.variant("web") or renpy.variant("mobile"):
-                button:
-                    style "fullscreen_button"
-                    action Preference("display", "toggle")
-                    hbox:
-                        spacing 6
-                        yalign 0.5
-                        text "⛶":
-                            size 24
-                            color "#FFD700"
-                            yalign 0.5
-                        text _("Plein écran"):
-                            style "quick_button_text"
-                            yalign 0.5
-
-            # Bouton Préférences (Roue crantée, sans texte)
-            button:
-                style "fullscreen_button"
+            # 1. Bouton Préférences (Roue crantée)
+            imagebutton:
+                idle Transform("assets/ui/icon_configuration.png", size=(36, 36))
+                hover Transform("assets/ui/icon_configuration.png", size=(40, 40))
                 action ShowMenu('preferences')
-                text "⚙":
-                    size 28
-                    color "#FFD700"
-                    yalign 0.5
+
+            # 2. Bouton Pause
+            imagebutton:
+                idle Transform("assets/ui/icon_pause.png", size=(36, 36))
+                hover Transform("assets/ui/icon_pause.png", size=(40, 40))
+                action ShowMenu()
+
+            # 3. Bouton Retour (Revoir la scène)
+            imagebutton:
+                idle Transform("assets/ui/icon_back.png", size=(36, 36))
+                hover Transform("assets/ui/icon_back.png", size=(40, 40))
+                action Rollback()
+
+            # 4. Bouton Plein écran
+            imagebutton:
+                idle Transform("assets/ui/icon_full_screen.png", size=(36, 36))
+                hover Transform("assets/ui/icon_full_screen.png", size=(40, 40))
+                action Preference("display", "toggle")
+
 
 
 ## Ce code garantit que le menu d’accès rapide sera affiché dans le jeu, tant
@@ -377,10 +364,11 @@ style quick_button_text:
 
 style fullscreen_button:
     properties gui.button_properties("quick_button")
-    background Frame("#1a3a5ccc", 6, 6)
-    hover_background Frame("#2a5a8ccc", 6, 6)
-    padding (14, 6)
+    background None
+    hover_background None
+    padding (4, 4)
     yalign 0.5
+
 
 
 ################################################################################
@@ -453,9 +441,13 @@ style navigation_button:
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
-    idle_color "#e0e0e0"
-    hover_color "#ffffff"
-    outlines [ (2, "#000000", 0, 0) ]
+    font "gui/font/Kavoon-Regular.ttf"
+    size 45
+    idle_color "#ffffff"
+    hover_color "#F9A31A"
+    outlines []
+    drop_shadow (2, 2)
+    drop_shadow_color "#00000080"
 
 
 ## Écran du menu principal #####################################################
@@ -1652,54 +1644,44 @@ screen quick_menu():
 
     if quick_menu:
 
-        hbox:
+        vbox:
             style_prefix "quick"
             xalign 0.02
             yalign 0.98
             spacing 15
 
-            # Bouton Retour
-            button:
-                style "fullscreen_button"
-                action Rollback()
-                text "🔙":
-                    size 28
-                    color "#FFD700"
-                    yalign 0.5
-
-            # Bouton Pause
-            button:
-                style "fullscreen_button"
-                action ShowMenu()
-                text "⏸️":
-                    size 28
-                    color "#FFD700"
-                    yalign 0.5
-
-            # Bouton Plein écran
-            if renpy.variant("web") or renpy.variant("mobile"):
-                button:
-                    style "fullscreen_button"
-                    action Preference("display", "toggle")
-                    hbox:
-                        spacing 6
-                        yalign 0.5
-                        text "🔳":
-                            size 24
-                            color "#FFD700"
-                            yalign 0.5
-                        text _("Plein écran"):
-                            style "quick_button_text"
-                            yalign 0.5
-
-            # Bouton Préférences (Roue crantée, sans texte)
+            # 1. Bouton Préférences (Roue crantée)
             button:
                 style "fullscreen_button"
                 action ShowMenu('preferences')
-                text "⚙":
-                    size 28
-                    color "#FFD700"
+                add "assets/ui/icon_configuration.png":
+                    size (28, 28)
                     yalign 0.5
+
+            # 2. Bouton Pause
+            button:
+                style "fullscreen_button"
+                action ShowMenu()
+                add "assets/ui/icon_pause.png":
+                    size (28, 28)
+                    yalign 0.5
+
+            # 3. Bouton Retour (Revoir la scène)
+            button:
+                style "fullscreen_button"
+                action Rollback()
+                add "assets/ui/icon_back.png":
+                    size (28, 28)
+                    yalign 0.5
+
+            # 4. Bouton Plein écran
+            button:
+                style "fullscreen_button"
+                action Preference("display", "toggle")
+                add "assets/ui/icon_full_screen.png":
+                    size (28, 28)
+                    yalign 0.5
+
 
 
 style window:
@@ -1807,3 +1789,117 @@ screen ch1_interaction_phone_pc():
 
     if ch1_phone_done and ch1_pc_done:
         textbutton "Continuer" action Return() xpos 1500 ypos 900
+
+
+## Screens Modales / Popups du Design System ##################################
+
+screen popup_safari():
+    modal True
+    zorder 200
+    frame:
+        background Frame("assets/ui/popup_bg_generic.png", 25, 25)
+        align (0.5, 0.5)
+        xsize 820
+        ysize 510
+        padding (45, 35)
+
+        # 1. Titre en haut avec marge
+        text "🧭 Si vous utilisez Safari" size 30 color "#F9A31A" bold True xalign 0.5 ypos 10
+
+        # 2. Texte explicatif au centre
+        text "Safari peut bloquer automatiquement la lecture des voix, musiques et effets sonores.\n\nPour profiter pleinement de Mindventure :\n• autorisez la lecture automatique dans les réglages de Safari ;\n• ou utilisez un autre navigateur, comme Chrome, Firefox ou Edge.\n\nUne fois le réglage effectué, actualisez la page." size 21 color "#ffffff" align (0.5, 0.48) text_align 0.5 line_spacing 5 xsize 730
+
+        # 3. Bouton en bas avec marge
+        textbutton "C'est compris":
+            xalign 0.5
+            yalign 0.92
+            text_size 22
+            text_color "#ffffff"
+            text_bold True
+            idle_background Frame(Solid("#50B748"), 8, 8)
+            hover_background Frame(Solid("#62CC59"), 8, 8)
+            padding (30, 10)
+            action Return()
+
+screen popup_options():
+    modal True
+    zorder 200
+    frame:
+        background Frame("assets/ui/popup_bg_generic.png", 25, 25)
+        align (0.5, 0.5)
+        xsize 820
+        ysize 480
+        padding (45, 35)
+
+        # 1. Titre en haut avec marge
+        text "À propos des options" size 30 color "#F9A31A" bold True xalign 0.5 ypos 10
+
+        # 2. Liste des options au centre
+        vbox:
+            align (0.5, 0.50)
+            spacing 18
+            hbox:
+                spacing 16
+                yalign 0.5
+                add Transform("assets/ui/icon_configuration.png", size=(32, 32)) yalign 0.5
+                text "Régler le volume des voix, des musiques et des effets sonores" size 21 color "#ffffff" yalign 0.5
+            hbox:
+                spacing 16
+                yalign 0.5
+                add Transform("assets/ui/icon_pause.png", size=(32, 32)) yalign 0.5
+                text "Mettre le jeu en pause" size 21 color "#ffffff" yalign 0.5
+            hbox:
+                spacing 16
+                yalign 0.5
+                add Transform("assets/ui/icon_back.png", size=(32, 32)) yalign 0.5
+                text "Revoir la scène" size 21 color "#ffffff" yalign 0.5
+            hbox:
+                spacing 16
+                yalign 0.5
+                add Transform("assets/ui/icon_full_screen.png", size=(32, 32)) yalign 0.5
+                text "Mettre le jeu en plein écran" size 21 color "#ffffff" yalign 0.5
+
+        # 3. Bouton en bas avec marge
+        textbutton "C'est compris":
+            xalign 0.5
+            yalign 0.92
+            text_size 22
+            text_color "#ffffff"
+            text_bold True
+            idle_background Frame(Solid("#50B748"), 8, 8)
+            hover_background Frame(Solid("#62CC59"), 8, 8)
+            padding (30, 10)
+            action Return()
+
+screen ch2_superphone_tutorial_popup():
+    modal True
+    zorder 200
+    frame:
+        background Frame("assets/ui/popup_bg_generic.png", 25, 25)
+        align (0.5, 0.5)
+        xsize 800
+        ysize 470
+        padding (45, 35)
+
+        # 1. En-tête : Icône téléphone grise -> Flèche blanche -> Icône téléphone verte
+        hbox:
+            align (0.5, 0.08)
+            spacing 25
+            add Transform("assets/ui/phone_icon_green.webp", xysize=(64, 64), matrixcolor=SaturationMatrix(0.0) * BrightnessMatrix(-0.15)) yalign 0.5
+            add Transform("assets/ui/icon_arrow-showing.png", size=(40, 40)) yalign 0.5
+            add Transform("assets/ui/phone_icon_green.webp", xysize=(64, 64)) yalign 0.5
+
+        # 2. Texte explicatif grand et clair au centre
+        text "Le Superphone te permet de naviguer dans le jeu, d’accéder à différentes fonctionnalités et de recevoir des appels. Clique sur cette icône lorsqu’elle est verte pour l’ouvrir." size 22 color "#ffffff" align (0.5, 0.52) text_align 0.5 line_spacing 6 xsize 710
+
+        # 3. Bouton vert en bas avec marge
+        textbutton "C'est compris":
+            xalign 0.5
+            yalign 0.92
+            text_size 22
+            text_color "#ffffff"
+            text_bold True
+            idle_background Frame(Solid("#50B748"), 8, 8)
+            hover_background Frame(Solid("#62CC59"), 8, 8)
+            padding (30, 10)
+            action Return()
